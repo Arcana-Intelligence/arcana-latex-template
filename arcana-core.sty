@@ -1,0 +1,341 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{arcana-core}[2026/12/10 Arcana Intelligence research paper]
+\newif\ifArcanaAnonymous
+\newif\ifArcanaMonochrome
+\DeclareOption{anonymous}{\ArcanaAnonymoustrue}
+\DeclareOption{monochrome}{\ArcanaMonochrometrue}
+\ProcessOptions\relax
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage{times}
+\RequirePackage[a4paper,margin=24mm,headheight=14pt,headsep=7mm]{geometry}
+\RequirePackage{xcolor,graphicx,tikz,fancyhdr,titlesec,booktabs}
+\RequirePackage{amsmath,amssymb,microtype}
+\RequirePackage[numbers,sort&compress]{natbib}
+\RequirePackage[colorlinks=true]{hyperref}
+\definecolor{ArcanaIndigo}{HTML}{1B163B}
+\definecolor{ArcanaViolet}{HTML}{7A67A7}
+\definecolor{ArcanaSilver}{HTML}{C6C3CF}
+\definecolor{ArcanaInk}{HTML}{0B0B0F}
+\definecolor{ArcanaMuted}{HTML}{676472}
+\definecolor{ArcanaPaper}{HTML}{FAF9FC}
+\definecolor{ArcanaRule}{HTML}{DEDAE6}
+\definecolor{ArcanaFrame}{HTML}{A49DB4}
+% Brighter lavender for insights, separate from the title panel.
+\definecolor{ArcanaInsightPaper}{HTML}{F2EEF8}
+\definecolor{ArcanaInsightRule}{HTML}{9885B3}
+\definecolor{ArcanaInsightAccent}{HTML}{807093}
+\ifArcanaMonochrome
+  \colorlet{ArcanaInsightPaper}{black!4}%
+  \colorlet{ArcanaInsightRule}{black!30}%
+  \colorlet{ArcanaInsightAccent}{black}%
+\fi
+\newcommand{\arcanacolors}[3]{%
+  \definecolor{ArcanaIndigo}{HTML}{#1}%
+  \definecolor{ArcanaViolet}{HTML}{#2}%
+  \definecolor{ArcanaSilver}{HTML}{#3}%
+  \ifArcanaMonochrome
+    \colorlet{ArcanaIndigo}{black}\colorlet{ArcanaViolet}{black}%
+    \colorlet{ArcanaSilver}{black!30}%
+  \fi}
+\ifArcanaMonochrome
+  \colorlet{ArcanaIndigo}{black}\colorlet{ArcanaViolet}{black}%
+  \colorlet{ArcanaSilver}{black!30}%
+\fi
+\hypersetup{linkcolor=ArcanaIndigo,citecolor=ArcanaIndigo,
+  urlcolor=ArcanaViolet,pdfcreator={LaTeX / Arcana Intelligence}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.5em}\linespread{1}
+\titleformat{\section}{\large\bfseries\color{ArcanaIndigo}}
+  {\thesection}{.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ArcanaIndigo}}
+  {\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+\makeatletter
+\newcommand{\ArcanaTitle}{\@title}
+\newcommand{\ArcanaAuthors}{\@author}
+\newcommand{\ArcanaDate}{\@date}
+\newcommand{\ArcanaAffiliations}{}
+\newcommand{\ArcanaAbstract}{}
+\newcommand{\ArcanaKeywords}{}
+\newcommand{\ArcanaPaperStatus}{}
+\newcommand{\ArcanaPaperID}{Arcana Intelligence}
+\newcommand{\ArcanaRunningTitle}{Research Paper}
+\newcommand{\ArcanaCorrespondence}{}
+\newcommand{\ArcanaLinks}{}
+\newcommand{\affiliations}[1]{\renewcommand{\ArcanaAffiliations}{#1}}
+\newcommand{\abstracttext}[1]{\renewcommand{\ArcanaAbstract}{#1}}
+\newcommand{\keywords}[1]{\renewcommand{\ArcanaKeywords}{#1}}
+\newcommand{\paperstatus}[1]{\renewcommand{\ArcanaPaperStatus}{#1}}
+\newcommand{\paperid}[1]{\renewcommand{\ArcanaPaperID}{#1}}
+\newcommand{\runningtitle}[1]{\renewcommand{\ArcanaRunningTitle}{#1}}
+\newcommand{\correspondence}[1]{\renewcommand{\ArcanaCorrespondence}{#1}}
+\newcommand{\projectlinks}[1]{\renewcommand{\ArcanaLinks}{#1}}
+% NeurIPS body typography: 10pt size, 11pt baseline. Per-paper override available.
+\newcommand{\ArcanaBodySize}{10}
+\newcommand{\ArcanaBodyLeading}{11}
+\let\ArcanaOriginalNormalSize\normalsize
+\renewcommand{\normalsize}{%
+  \ArcanaOriginalNormalSize
+  \fontsize{\ArcanaBodySize}{\ArcanaBodyLeading}\selectfont}
+\newcommand{\arcanabodysize}[2]{%
+  \renewcommand{\ArcanaBodySize}{#1}\renewcommand{\ArcanaBodyLeading}{#2}}
+\AtBeginDocument{\normalsize}
+\newcommand{\ArcanaTitleFont}{\fontsize{20}{23}\selectfont}
+\newcommand{\arcanatitlesize}[2]{\renewcommand{\ArcanaTitleFont}{\fontsize{#1}{#2}\selectfont}}
+% Typography defaults captured from the current template.
+% Every setter can be used in main.tex to override one paper.
+\newcommand{\ArcanaAuthorFont}{\fontsize{9.3}{12}\selectfont}
+\newcommand{\arcanaauthorsize}[2]{\renewcommand{\ArcanaAuthorFont}{\fontsize{#1}{#2}\selectfont}}
+\newcommand{\ArcanaAffiliationFont}{\fontsize{7.5}{10}\selectfont}
+\newcommand{\arcanaaffiliationsize}[2]{\renewcommand{\ArcanaAffiliationFont}{\fontsize{#1}{#2}\selectfont}}
+\newcommand{\ArcanaBrandFont}{\fontsize{13}{15}\selectfont}
+\newcommand{\arcanabrandsize}[2]{\renewcommand{\ArcanaBrandFont}{\fontsize{#1}{#2}\selectfont}}
+\newcommand{\ArcanaTaglineFont}{\fontsize{6}{7.5}\selectfont}
+\newcommand{\arcanataglinesize}[2]{\renewcommand{\ArcanaTaglineFont}{\fontsize{#1}{#2}\selectfont}}
+\newcommand{\ArcanaLinkFont}{\fontsize{8.5}{10}\selectfont}
+\newcommand{\arcanalinksize}[2]{\renewcommand{\ArcanaLinkFont}{\fontsize{#1}{#2}\selectfont}}
+\newlength{\ArcanaBrandWidth}\setlength{\ArcanaBrandWidth}{70mm}
+\newlength{\ArcanaCardNoteWidth}\setlength{\ArcanaCardNoteWidth}{54mm}
+\newlength{\ArcanaLinkWidth}\setlength{\ArcanaLinkWidth}{20mm}
+\newlength{\ArcanaLinkHeight}\setlength{\ArcanaLinkHeight}{5.7mm}
+\newlength{\ArcanaLinkGap}\setlength{\ArcanaLinkGap}{6mm}
+\newlength{\ArcanaBrandLogoHeight}\setlength{\ArcanaBrandLogoHeight}{14mm}
+\newlength{\ArcanaBrandIconColumnWidth}
+\newlength{\ArcanaUniversityLogoHeight}\setlength{\ArcanaUniversityLogoHeight}{9mm}
+\newlength{\ArcanaUniversityLogoGap}\setlength{\ArcanaUniversityLogoGap}{3mm}
+\newlength{\ArcanaUniversityCellWidth}
+\newcounter{ArcanaUniversityColumns}\setcounter{ArcanaUniversityColumns}{6}
+\newcommand{\universitylogocolumns}[1]{%
+  \ifnum#1<1\PackageError{arcana-core}{Logo columns must be positive}{Use 1 or more.}%
+  \else\setcounter{ArcanaUniversityColumns}{#1}\fi}
+\newcommand{\ArcanaUniversityLogos}{}
+\newcommand{\universitylogos}[1]{\renewcommand{\ArcanaUniversityLogos}{#1}}
+\newcommand{\universitylogo}[2][University]{%
+  \begin{minipage}[c][\dimexpr\ArcanaUniversityLogoHeight+2mm\relax][c]{\ArcanaUniversityCellWidth}%
+    \centering
+    \IfFileExists{#2}{%
+      \includegraphics[width=\linewidth,height=\ArcanaUniversityLogoHeight,keepaspectratio]{#2}%
+    }{%
+      \PackageWarning{arcana-core}{University logo `#2' missing; placeholder shown}%
+      \begingroup\setlength{\fboxsep}{1mm}\color{ArcanaSilver}%
+      \fbox{\parbox[c][\dimexpr\ArcanaUniversityLogoHeight-2mm\relax][c]{\dimexpr\linewidth-2mm-1pt\relax}{%
+        \centering\fontsize{7}{8}\selectfont\color{ArcanaMuted}#1}}\endgroup}%
+  \end{minipage}\hspace{\ArcanaUniversityLogoGap}\ignorespaces}
+\newcommand{\ArcanaUniversityBlock}{%
+  \ifArcanaAnonymous\else
+    \ifx\ArcanaUniversityLogos\empty\else
+      \par\vspace{3mm}\nointerlineskip\begingroup
+      \ArcanaUniversityCellWidth=\linewidth
+      \advance\ArcanaUniversityCellWidth by \ArcanaUniversityLogoGap
+      \divide\ArcanaUniversityCellWidth by \value{ArcanaUniversityColumns}
+      \advance\ArcanaUniversityCellWidth by -\ArcanaUniversityLogoGap
+      \setlength{\baselineskip}{0pt}\setlength{\lineskip}{3mm}%
+      \centering\noindent\ArcanaUniversityLogos\unskip\par\endgroup
+    \fi
+  \fi}
+% Miniature traditional card back ornament.
+\newcommand{\ArcanaCardOrnament}{%
+  \begin{tikzpicture}[x=1mm,y=1mm,baseline=-.6mm]
+    \draw[ArcanaViolet,line width=.35pt,rounded corners=.2mm]
+      (-1,-1.5) rectangle (1,1.5);
+    \draw[ArcanaViolet,line width=.2pt,rounded corners=.1mm]
+      (-.72,-1.2) rectangle (.72,1.2);
+    \draw[ArcanaViolet,line width=.25pt]
+      (0,.65)--(.43,0)--(0,-.65)--(-.43,0)--cycle;
+  \end{tikzpicture}}
+\newcommand{\ArcanaDivider}{%
+  \noindent\begin{tikzpicture}[baseline=0pt]
+    \draw[ArcanaRule,line width=.35pt] (.001\linewidth,0)--(.47\linewidth,0);
+    \node[text=ArcanaViolet,inner sep=0pt] at (.5\linewidth,0) {\ArcanaCardOrnament};
+    \draw[ArcanaRule,line width=.35pt] (.53\linewidth,0)--(.999\linewidth,0);
+  \end{tikzpicture}\par}
+\newcommand{\ArcanaLogoPath}{logos/arcana-mark.pdf}
+\newcommand{\arcanalogo}[1]{\renewcommand{\ArcanaLogoPath}{#1}}
+% Short naming relation beside the paper card (empty by default).
+\def\ArcanaCardNote{}
+\newcommand{\papercardnote}[3]{\def\ArcanaCardNote{%
+  {\ArcanaBrandFont\bfseries\color{ArcanaIndigo}#1\par}%
+  \vspace{.9mm}{\ArcanaTaglineFont\color{ArcanaMuted}%
+    #2\enspace\textbar\enspace #3\par}}}
+% Current paper's card: a PDF artwork or a neutral placeholder.
+\def\ArcanaPaperCardPath{}
+\newcommand{\papercard}[1]{\renewcommand{\ArcanaPaperCardPath}{#1}}
+\newlength{\ArcanaPaperCardHeight}\setlength{\ArcanaPaperCardHeight}{14mm}
+\newcommand{\ArcanaPaperCard}{%
+  \ifx\ArcanaPaperCardPath\empty
+    \begin{tikzpicture}[x=\ArcanaPaperCardHeight,y=\ArcanaPaperCardHeight]
+      \draw[ArcanaViolet!70,line width=.45pt,rounded corners=1mm]
+        (0,0) rectangle (.64,1);
+      \draw[ArcanaSilver,line width=.25pt,rounded corners=.6mm]
+        (.045,.045) rectangle (.595,.955);
+      \node[text=ArcanaViolet,inner sep=0pt] at (.32,.74) {\ArcanaCardOrnament};
+      \node[text=ArcanaMuted,align=center,font=\fontsize{5.5}{7}\selectfont]
+        at (.32,.38) {PAPER\\CARD};
+    \end{tikzpicture}%
+  \else
+    \includegraphics[width=.64\ArcanaPaperCardHeight,
+      height=\ArcanaPaperCardHeight,keepaspectratio]{\ArcanaPaperCardPath}%
+  \fi}
+\newcommand{\ArcanaBrand}{%
+  \setlength{\ArcanaBrandIconColumnWidth}{.9\ArcanaBrandLogoHeight}%
+  \begin{minipage}[c]{\ArcanaBrandWidth}
+    \begin{minipage}[c]{\ArcanaBrandIconColumnWidth}
+      \includegraphics[height=\ArcanaBrandLogoHeight]{\ArcanaLogoPath}%
+    \end{minipage}\hspace{2.4mm}%
+    \begin{minipage}[c]{\dimexpr\ArcanaBrandWidth-\ArcanaBrandIconColumnWidth-2.4mm\relax}
+      {\ArcanaBrandFont\bfseries\color{ArcanaIndigo}Arcana Intelligence\par}%
+      \vspace{.9mm}%
+      {\ArcanaTaglineFont\scshape\color{ArcanaMuted}
+        Independent AI Research Collective\par}%
+    \end{minipage}%
+  \end{minipage}}
+\newif\ifarcana@equal
+\newif\ifarcana@corresponding
+\newif\ifarcana@lead
+\newif\ifarcana@roles
+\DeclareRobustCommand{\equalcontrib}{\ifArcanaAnonymous\else
+  \global\arcana@equaltrue\global\arcana@rolestrue\textsuperscript{*}\fi}
+\DeclareRobustCommand{\corresponding}{\ifArcanaAnonymous\else
+  \global\arcana@correspondingtrue\global\arcana@rolestrue\textsuperscript{\textdagger}\fi}
+\DeclareRobustCommand{\projlead}{\ifArcanaAnonymous\else
+  \global\arcana@leadtrue\global\arcana@rolestrue\textsuperscript{\textdaggerdbl}\fi}
+\newcommand{\ArcanaRoleLegend}{%
+  \ifArcanaAnonymous\else\ifarcana@roles
+    \vspace{1.8mm}{\centering\fontsize{8}{10}\selectfont\color{ArcanaMuted}%
+      \def\arcana@sep{}%
+      \ifarcana@equal\arcana@sep\textsuperscript{*}Equal contribution\def\arcana@sep{\quad}\fi
+      \ifarcana@corresponding\arcana@sep\textsuperscript{\textdagger}Corresponding author\def\arcana@sep{\quad}\fi
+      \ifarcana@lead\arcana@sep\textsuperscript{\textdaggerdbl}Project lead\fi\par}%
+  \fi\fi}
+\newcommand{\ArcanaAuthorBlock}{%
+  \global\arcana@equalfalse\global\arcana@correspondingfalse
+  \global\arcana@leadfalse\global\arcana@rolesfalse
+  {\centering\ArcanaAuthorFont
+    \ifArcanaAnonymous Anonymous authors\else\ArcanaAuthors\fi\par}%
+  \ifArcanaAnonymous\else
+    \vspace{2mm}{\centering\ArcanaAffiliationFont\color{ArcanaMuted}\ArcanaAffiliations\par}%
+  \fi
+  \ArcanaRoleLegend}
+\pdfstringdefDisableCommands{\def\equalcontrib{}\def\corresponding{}\def\projlead{}\def\\{ }}
+\newenvironment{teaserfigure}
+  {\par\noindent\begin{minipage}{\linewidth}\def\@captype{figure}\centering}
+  {\par\end{minipage}\par\addvspace{3mm}}
+\newcommand{\ArcanaMakeTitle}{}
+\renewcommand{\maketitle}{\ArcanaMakeTitle}
+\newcommand{\ArcanaBodyBegin}{\normalfont\normalsize}
+\newcommand{\ArcanaBodyEnd}{}
+\makeatother
+
+% Light editorial tarot layout. Keep decorative elements out of the body text.
+\newcommand{\ArcanaLinkBox}[1]{%
+  \tikz[baseline=(link.base)]{%
+    \node[draw=ArcanaViolet!85,fill=ArcanaViolet!4,
+      line width=.54pt,rounded corners=1.2mm,
+      minimum width=\ArcanaLinkWidth,minimum height=\ArcanaLinkHeight,
+      inner xsep=2.5mm,inner ysep=1mm,
+      text height=2.4mm,text depth=.8mm,
+      font=\ArcanaLinkFont,text=ArcanaIndigo]
+      (link) {#1};}}
+\newcommand{\arcanalink}[2][]{%
+  \if\relax\detokenize{#1}\relax
+    \ArcanaLinkBox{#2}%
+  \else
+    \href{#1}{\ArcanaLinkBox{#2}}%
+  \fi}
+\geometry{a4paper,left=24mm,right=24mm,top=22mm,bottom=21mm,
+  headheight=14pt,headsep=6mm,footskip=10mm}
+\widowpenalty=10000
+\clubpenalty=10000
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\scshape\color{ArcanaIndigo}Arcana Intelligence}
+\fancyhead[R]{\footnotesize\color{ArcanaMuted}\ArcanaRunningTitle}
+\fancyfoot[L]{\scriptsize\color{ArcanaMuted}\ArcanaPaperID}
+\fancyfoot[R]{\scriptsize\color{ArcanaIndigo}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[L]{\scriptsize\color{ArcanaMuted}\ArcanaPaperID}%
+  \fancyfoot[R]{\scriptsize\color{ArcanaIndigo}\thepage}}
+
+\renewcommand{\ArcanaMakeTitle}{%
+  \thispagestyle{plain}%
+  \par\noindent\begin{tikzpicture}
+    \node[draw=ArcanaFrame,line width=.54pt,rounded corners=2.5mm,
+      fill=ArcanaPaper,inner sep=6mm] (front) {%
+      \begin{minipage}{\dimexpr\linewidth-12mm-1pt\relax}
+        \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+        \noindent\ArcanaBrand\hfill
+        \ifx\ArcanaCardNote\empty\else
+          \begin{minipage}[c]{\ArcanaCardNoteWidth}\raggedleft
+            \ArcanaCardNote
+          \end{minipage}\hspace{3mm}%
+        \fi
+        \begin{minipage}[c]{\dimexpr.64\ArcanaPaperCardHeight+2mm\relax}
+          \centering\ArcanaPaperCard
+        \end{minipage}\par
+        \vspace{5mm}%
+        {\centering\bfseries\ArcanaTitleFont\color{ArcanaIndigo}
+          \ArcanaTitle\par}%
+        \vspace{4mm}\ArcanaAuthorBlock
+        \ArcanaUniversityBlock
+        \vspace{2mm}{\centering\fontsize{8}{10}\selectfont
+          \color{ArcanaMuted}\ArcanaDate\par}%
+        \ifx\ArcanaLinks\empty\else
+          \vspace{3mm}{\centering\fontsize{8}{10}\selectfont
+            \color{ArcanaViolet}\ArcanaLinks\par}%
+        \fi
+      \end{minipage}};
+    \draw[ArcanaFrame!85,line width=.30pt,rounded corners=1.8mm]
+      ([xshift=1.3mm,yshift=-1.3mm]front.north west) rectangle
+      ([xshift=-1.3mm,yshift=1.3mm]front.south east);
+    \node[fill=white,inner sep=.5mm,text=ArcanaViolet]
+      at ([xshift=3.2mm,yshift=-3.2mm]front.north west) {\ArcanaCardOrnament};
+    \node[fill=white,inner sep=.5mm,text=ArcanaViolet]
+      at ([xshift=-3.2mm,yshift=3.2mm]front.south east) {\ArcanaCardOrnament};
+  \end{tikzpicture}\par
+  \vspace{4mm}%
+  {\fontsize{9}{11}\selectfont\bfseries\scshape\color{ArcanaViolet}Abstract\par}%
+  \vspace{1.2mm}%
+  {\normalsize\color{ArcanaInk}\ArcanaAbstract\par}%
+  \vspace{2mm}%
+  {\fontsize{8.5}{11}\selectfont\color{ArcanaMuted}
+    \textbf{Keywords}\enspace\ArcanaKeywords\par}%
+  \ifArcanaAnonymous\else
+    \ifx\ArcanaCorrespondence\empty\else
+      \vspace{1mm}{\fontsize{8}{10}\selectfont\color{ArcanaMuted}
+        \ArcanaCorrespondence\par}%
+    \fi
+  \fi
+  \vspace{3mm}\ArcanaDivider\vspace{2mm}%
+}
+
+
+% Front-page summary. Entries are editable in main.tex.
+\newsavebox{\ArcanaInsightBox}
+\newcounter{ArcanaInsight}
+\newenvironment{insights}{%
+  \par\vspace{2mm}\begingroup\setlength{\fboxsep}{3mm}\setlength{\fboxrule}{.48pt}%
+  \setcounter{ArcanaInsight}{0}%
+  \begin{lrbox}{\ArcanaInsightBox}%
+  \begin{minipage}{\dimexpr\linewidth-6mm-2\fboxrule\relax}
+    \setlength{\parskip}{2mm}\setlength{\parindent}{0pt}%
+    \fontsize{9}{11}\selectfont\color{ArcanaInk}%
+    {\bfseries\color{ArcanaInsightAccent}Key Insights\par}%
+}{%
+  \end{minipage}\end{lrbox}%
+  \noindent\fcolorbox{ArcanaInsightRule}{ArcanaInsightPaper}{\usebox{\ArcanaInsightBox}}%
+  \par\endgroup}
+\newcommand{\insight}[3]{%
+  \stepcounter{ArcanaInsight}\par\noindent
+  {\bfseries\color{ArcanaInsightAccent}I\arabic{ArcanaInsight}.}\enspace
+  \textbf{#1}\enspace #2\enspace
+  \hyperref[#3]{\textsection\ref*{#3}}\par}
+% Call after the first-page summary; the body starts after the contents page.
+\newcommand{\ArcanaContents}{%
+  \clearpage\setcounter{tocdepth}{2}%
+  \pdfbookmark[0]{Contents}{arcana-contents}%
+  \tableofcontents\clearpage}
+
+\endinput

@@ -1,0 +1,177 @@
+% !TeX program = pdflatex
+\documentclass[10pt]{article}
+\usepackage{arcana-core}
+% Paper information (placeholder authors and universities).
+\title{Magi: Multi-Concept Personalized\\Vision-Language Model}
+\author{Alice Researcher\textsuperscript{1}\equalcontrib\quad
+  Bob Researcher\textsuperscript{2}\equalcontrib\quad
+  Carol Researcher\textsuperscript{3}\projlead\\[1.5mm]
+  David Researcher\textsuperscript{4}\quad
+  Eve Researcher\textsuperscript{5}\quad
+  Frank Researcher\textsuperscript{6}\corresponding}
+\affiliations{\textsuperscript{1}University One\quad
+  \textsuperscript{2}University Two\quad
+  \textsuperscript{3}University Three\\[1mm]
+  \textsuperscript{4}University Four\quad
+  \textsuperscript{5}University Five\quad
+  \textsuperscript{6}University Six}
+
+% REPLACE these six placeholder PDF files with the real university logos.
+% Use PDF logos. Set the optional argument to the institution name.
+% Cells have a common height; extra entries wrap automatically to centred rows.
+\universitylogos{%
+  \universitylogo[University One]{logos/universities/university-01.pdf}%
+  \universitylogo[University Two]{logos/universities/university-02.pdf}%
+  \universitylogo[University Three]{logos/universities/university-03.pdf}%
+  \universitylogo[University Four]{logos/universities/university-04.pdf}%
+  \universitylogo[University Five]{logos/universities/university-05.pdf}%
+  \universitylogo[University Six]{logos/universities/university-06.pdf}%
+}
+
+\arcanalogo{logos/arcana-mark.pdf}
+% Magi is the opening of Magician; the name is not an invented acronym.
+\papercard{figures/paper-card.pdf}
+\papercardnote{Magi}{I --- The Magician}{Magi from Magician}
+\paperid{Arcana Intelligence}
+\runningtitle{Magi: Multi-Concept Personalized VLM}
+\date{December 2026}
+\projectlinks{%
+  \arcanalink{Project}\hspace{\ArcanaLinkGap}%
+  \arcanalink{Code}\hspace{\ArcanaLinkGap}%
+  \arcanalink{Data}%
+}
+% For a clickable button: \arcanalink[https://your-project.example]{Project}
+\correspondence{Correspondence: replace with the corresponding author's email.}
+\keywords{embodied intelligence; world models; multimodal learning}
+\abstracttext{Intelligent systems connect perception, interaction, and reasoning
+across changing environments. This document demonstrates the Arcana Intelligence
+paper format: a light editorial layout, a tarot-inspired identity, and a dedicated
+institutional logo area beneath the author affiliations. The opening block
+accommodates multiple universities without mixing their identities into the
+organization's emblem. The main text illustrates section headings, mathematical
+notation, figures, tables, citations, and cross-references. Replace this abstract,
+the placeholder authors, and the example content with the manuscript.}
+
+% Per-paper overrides. These initial values match the defaults in arcana-core.sty.
+% Edit here for this paper; delete a line to inherit the package default.
+\arcanabodysize{10}{11}
+\arcanatitlesize{19}{21}
+\arcanaauthorsize{9.3}{12}
+\arcanaaffiliationsize{7.5}{10}
+\arcanabrandsize{13}{15}
+\arcanataglinesize{6}{7.5}
+\arcanalinksize{8.5}{10}
+\setlength{\ArcanaPaperCardHeight}{14mm}
+\setlength{\ArcanaBrandLogoHeight}{14mm}
+\setlength{\ArcanaUniversityLogoHeight}{9mm}
+\setlength{\ArcanaUniversityLogoGap}{3mm}
+\setlength{\ArcanaLinkWidth}{20mm}
+\setlength{\ArcanaLinkHeight}{5.7mm}
+\setlength{\ArcanaLinkGap}{6mm}
+\universitylogocolumns{6}
+\hypersetup{pdftitle={Magi: Multi-Concept Personalized Vision-Language Model},
+  pdfauthor={Arcana Intelligence},pdfsubject={Research paper template}}
+
+\begin{document}
+\maketitle
+
+% Optional teaser: uncomment the entire environment to add your overview figure.
+% \begin{teaserfigure}
+%   \includegraphics[width=\linewidth]{figures/research-overview.pdf}
+%   \caption{A shared research landscape across action, worlds, and language.}
+%   \label{fig:teaser}
+% \end{teaserfigure}
+
+% Illustrative entries only: replace with your paper's findings and evidence.
+% Keep the title, abstract and insights on one page so Contents begins on page 2.
+\begin{insights}
+  \insight{Research question.}{State the central question and the scope of the paper.}{sec:introduction}
+  \insight{Main finding.}{Summarize the key result with its supporting evidence.}{sec:research}
+  \insight{Practical implication.}{Explain what the finding enables or changes.}{sec:conclusion}
+\end{insights}
+
+\ArcanaContents
+
+\ArcanaBodyBegin
+\section{Introduction}\label{sec:introduction}
+Arcana Intelligence connects research in embodied intelligence, world models,
+and language and multimodal models. Its visual identity draws on a collection
+of distinct cards: each project has its own question, method, and evidence,
+while sharing a coherent presentation. The paper format uses this identity
+through typography, restrained colour, and fine geometric details.
+
+The opening page separates three levels of information: the research collective,
+the paper and its authors, and the participating institutions. The institutional
+logo strip belongs directly beneath the author affiliations. Its cells share a
+common maximum height, preserve each logo's aspect ratio, and continue onto
+centred additional rows when the list grows.
+
+\section{Research in Conversation}\label{sec:research}
+Intelligent systems have long been studied through their capacity to reason
+and act~\cite{turing1950}. Contemporary research brings perception, generation,
+interaction, and evaluation into a shared experimental setting.
+Figure~\ref{fig:research} illustrates the three research directions.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.92\linewidth]{figures/research-overview.pdf}
+  \caption{Three connected research directions. The card geometry and sparse
+    astronomical marks echo the collective's identity.}
+  \label{fig:research}
+\end{figure}
+
+\subsection{An Experimental Record}
+A reproducible record connects a question to its assumptions, implementation,
+data, and evaluation. Let $\mathcal{D}$ denote a set of evaluation cases and
+$f_\theta$ a system with parameters $\theta$. A simple aggregate objective is
+\begin{equation}
+  \mathcal{L}(\theta)=\frac{1}{|\mathcal{D}|}
+  \sum_{(x,y)\in\mathcal{D}}\ell\bigl(f_\theta(x),y\bigr).
+  \label{eq:objective}
+\end{equation}
+Equation~\eqref{eq:objective} is an example of mathematical typesetting rather
+than a claim about a particular model. Report the metric definition, the data
+split, and the experimental conditions alongside any numerical result.
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Example structure of a research record.}
+  \label{tab:record}
+  \begin{tabular}{@{}lll@{}}\toprule
+    Component & Recorded information & Release material\\\midrule
+    Question & Task and scope & Paper and specification\\
+    Evidence & Data and evaluation & Dataset and evaluation code\\
+    Implementation & Model and procedure & Source and configuration\\
+    Provenance & Version and contributors & Release notes and citation\\\bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Using This Template}
+The title, author list, affiliations, project links, and abstract are edited in
+\texttt{main.tex}. Each institution has an independent image slot;
+replace the supplied placeholder files with the actual university marks.
+Table~\ref{tab:record} demonstrates the table style. Captions, equations,
+references, and section numbers follow ordinary LaTeX conventions.
+
+\subsection{Institutional Identities}
+University marks are displayed in their original colours and proportions.
+Use a cropped PDF for university marks.
+The collective's indigo and violet palette applies to the document's headings
+and rules, while the institutional marks retain their own identities.
+
+\subsection{Figures and Supplementary Material}
+The teaser environment is optional and appears in the source as a commented
+example. Standard figures float within the main text. Additional experiments,
+details, or qualitative galleries can be added after \verb|\appendix|.
+
+\section{Conclusion}\label{sec:conclusion}
+The Arcana format combines a light editorial presentation with the collective's
+tarot-inspired identity. A dedicated institutional area makes collaboration
+visible without crowding the paper title or the author list.
+
+\ArcanaBodyEnd
+{\small
+  \bibliographystyle{unsrtnat}
+  \bibliography{references}
+}
+\end{document}
