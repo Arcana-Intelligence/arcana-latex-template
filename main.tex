@@ -1,177 +1,148 @@
 % !TeX program = pdflatex
-\documentclass[10pt]{article}
-\usepackage{arcana-core}
-% Paper information (placeholder authors and universities).
-\title{Magi: Multi-Concept Personalized\\Vision-Language Model}
-\author{Alice Researcher\textsuperscript{1}\equalcontrib\quad
-  Bob Researcher\textsuperscript{2}\equalcontrib\quad
-  Carol Researcher\textsuperscript{3}\projlead\\[1.5mm]
-  David Researcher\textsuperscript{4}\quad
-  Eve Researcher\textsuperscript{5}\quad
-  Frank Researcher\textsuperscript{6}\corresponding}
-\affiliations{\textsuperscript{1}University One\quad
-  \textsuperscript{2}University Two\quad
-  \textsuperscript{3}University Three\\[1mm]
-  \textsuperscript{4}University Four\quad
-  \textsuperscript{5}University Five\quad
-  \textsuperscript{6}University Six}
+\documentclass[11pt]{article}
+\usepackage{arcana-core} % options: anonymous, lavender, monochrome
 
-% REPLACE these six placeholder PDF files with the real university logos.
-% Use PDF logos. Set the optional argument to the institution name.
-% Cells have a common height; extra entries wrap automatically to centred rows.
-\universitylogos{%
-  \universitylogo[University One]{logos/universities/university-01.pdf}%
-  \universitylogo[University Two]{logos/universities/university-02.pdf}%
-  \universitylogo[University Three]{logos/universities/university-03.pdf}%
-  \universitylogo[University Four]{logos/universities/university-04.pdf}%
-  \universitylogo[University Five]{logos/universities/university-05.pdf}%
-  \universitylogo[University Six]{logos/universities/university-06.pdf}%
-}
-
-\arcanalogo{logos/arcana-mark.pdf}
-% Magi is the opening of Magician; the name is not an invented acronym.
-\papercard{figures/paper-card.pdf}
-\papercardnote{Magi}{I --- The Magician}{Magi from Magician}
+% All names, affiliations, addresses and examples below are placeholders.
 \paperid{Arcana Intelligence}
-\runningtitle{Magi: Multi-Concept Personalized VLM}
+\paperstatus{Sample manuscript}
 \date{December 2026}
-\projectlinks{%
-  \arcanalink{Project}\hspace{\ArcanaLinkGap}%
-  \arcanalink{Code}\hspace{\ArcanaLinkGap}%
-  \arcanalink{Data}%
-}
-% For a clickable button: \arcanalink[https://your-project.example]{Project}
-\correspondence{Correspondence: replace with the corresponding author's email.}
-\keywords{embodied intelligence; world models; multimodal learning}
-\abstracttext{Intelligent systems connect perception, interaction, and reasoning
-across changing environments. This document demonstrates the Arcana Intelligence
-paper format: a light editorial layout, a tarot-inspired identity, and a dedicated
-institutional logo area beneath the author affiliations. The opening block
-accommodates multiple universities without mixing their identities into the
-organization's emblem. The main text illustrates section headings, mathematical
-notation, figures, tables, citations, and cross-references. Replace this abstract,
-the placeholder authors, and the example content with the manuscript.}
+\arcanalogo{logos/arcana-mark.pdf}
+\papercard{figures/paper-card.pdf} % optional card beside the date
+\title{\papername{Magi}: Multi-Concept Personalized\\Vision-Language Model}
+\runningtitle{Magi: Multi-Concept Personalized Vision-Language Model}
 
-% Per-paper overrides. These initial values match the defaults in arcana-core.sty.
-% Edit here for this paper; delete a line to inherit the package default.
-\arcanabodysize{10}{11}
-\arcanatitlesize{19}{21}
-\arcanaauthorsize{9.3}{12}
-\arcanaaffiliationsize{7.5}{10}
-\arcanabrandsize{13}{15}
-\arcanataglinesize{6}{7.5}
-\arcanalinksize{8.5}{10}
-\setlength{\ArcanaPaperCardHeight}{14mm}
-\setlength{\ArcanaBrandLogoHeight}{14mm}
-\setlength{\ArcanaUniversityLogoHeight}{9mm}
-\setlength{\ArcanaUniversityLogoGap}{3mm}
-\setlength{\ArcanaLinkWidth}{20mm}
-\setlength{\ArcanaLinkHeight}{5.7mm}
-\setlength{\ArcanaLinkGap}{6mm}
-\universitylogocolumns{6}
+% Declare each institution once. List one or more keys after each name.
+% Numbers follow the first appearance of an institution in the author list.
+\ArcanaInstitution{one}{University One}
+\ArcanaInstitution{two}{University Two}
+\ArcanaInstitution{three}{University Three}
+\ArcanaInstitution{four}{University Four}
+\ArcanaInstitution{five}{University Five}
+\ArcanaInstitution{six}{University Six}
+\author{%
+  \ArcanaAuthor[\equalcontrib]{Alice Researcher}{one,two}%
+  \ArcanaAuthor[\equalcontrib]{Bob Researcher}{two}%
+  \ArcanaAuthor[\projlead]{Carol Researcher}{three}%
+  \ArcanaAuthor{David Researcher}{four}%
+  \ArcanaAuthor{Eve Researcher}{five}%
+  \ArcanaAuthor[\corresponding]{Frank Researcher}{one,six}%
+}
+\correspondence{Frank Researcher\enspace\href{mailto:frank@example.org}{frank@example.org}}
+% Optional logo strip. Replace the sample files before enabling it.
+% \universitylogos{%
+%   \universitylogo[University One]{logos/universities/university-01.pdf}%
+%   \universitylogo[University Two]{logos/universities/university-02.pdf}%
+% }
+\projectlinks{%
+  \arcanalink[https://example.org/magi]{Project}%
+  \arcanalink[https://example.org/magi/code]{GitHub}%
+  \arcanalink[https://example.org/magi/data]{Hugging Face}%
+}
+\abstracttext{Can a personalized vision-language model tell which mug belongs to whom?
+We test it twice with the same image and question. In the second set of reference
+images, the two owners trade mugs. We count a pair as correct only if the model
+answers both questions correctly. We compare this score with per-question
+accuracy using two hypothetical response patterns.}
+% Optional. Add one line per finding or omit all of them to hide the section.
+\keyinsight{\textbf{The same test image} calls for a different answer when the owners trade mugs.}
+\keyinsight{\textbf{Always choosing the same mug} gets half the questions right and every pair wrong.}
+\keyinsight{\textbf{A tie at 50\%} on individual questions hides a 50-point gap in paired accuracy.}
+\keywords{Vision-language models, personalization, visual QA}
 \hypersetup{pdftitle={Magi: Multi-Concept Personalized Vision-Language Model},
-  pdfauthor={Arcana Intelligence},pdfsubject={Research paper template}}
+  pdfsubject={Example of paired evaluation for a personalized vision-language model}}
+\hypersetup{pdfauthor={Alice Researcher, Bob Researcher, Carol Researcher,
+    David Researcher, Eve Researcher, Frank Researcher}}
+
+% Uncomment one line to preview the same fictional 42-author roster.
+% \input{examples/large-team}        % 18 placeholder affiliations
+% \input{examples/large-team-logos}  % 18 sample marks, six per row
 
 \begin{document}
 \maketitle
+% \ArcanaContents % optional separate contents page for long reports
 
-% Optional teaser: uncomment the entire environment to add your overview figure.
-% \begin{teaserfigure}
-%   \includegraphics[width=\linewidth]{figures/research-overview.pdf}
-%   \caption{A shared research landscape across action, worlds, and language.}
-%   \label{fig:teaser}
-% \end{teaserfigure}
+\section{Introduction}\label{sec:intro}
+\emph{Which mug belongs to Mira?} On the table are two mugs, one marked with
+a star and the other with a crescent moon. A model can describe both mugs
+perfectly. To answer the question, it also needs to remember which one Mira
+uses and which one belongs to her cat, Pip.
 
-% Illustrative entries only: replace with your paper's findings and evidence.
-% Keep the title, abstract and insights on one page so Contents begins on page 2.
-\begin{insights}
-  \insight{Research question.}{State the central question and the scope of the paper.}{sec:introduction}
-  \insight{Main finding.}{Summarize the key result with its supporting evidence.}{sec:research}
-  \insight{Practical implication.}{Explain what the finding enables or changes.}{sec:conclusion}
-\end{insights}
-
-\ArcanaContents
-
-\ArcanaBodyBegin
-\section{Introduction}\label{sec:introduction}
-Arcana Intelligence connects research in embodied intelligence, world models,
-and language and multimodal models. Its visual identity draws on a collection
-of distinct cards: each project has its own question, method, and evidence,
-while sharing a coherent presentation. The paper format uses this identity
-through typography, restrained colour, and fine geometric details.
-
-The opening page separates three levels of information: the research collective,
-the paper and its authors, and the participating institutions. The institutional
-logo strip belongs directly beneath the author affiliations. Its cells share a
-common maximum height, preserve each logo's aspect ratio, and continue onto
-centred additional rows when the list grows.
-
-\section{Research in Conversation}\label{sec:research}
-Intelligent systems have long been studied through their capacity to reason
-and act~\cite{turing1950}. Contemporary research brings perception, generation,
-interaction, and evaluation into a shared experimental setting.
-Figure~\ref{fig:research} illustrates the three research directions.
+Visual question answering connects a question to evidence in an image~\cite{vqa}.
+Goyal et al.~\cite{paired} paired similar images with different answers to the same
+question. We adapt this test to personalization by changing only the ownership
+information in the references (Figure~\ref{fig:swap}). If the model still picks the
+star after the swap, its first answer may have been a lucky guess.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=.92\linewidth]{figures/research-overview.pdf}
-  \caption{Three connected research directions. The card geometry and sparse
-    astronomical marks echo the collective's identity.}
-  \label{fig:research}
+  \input{figures/binding-example}
+  \caption{The same question under two assignments. Mira's mug changes from
+  the star to the moon when the owners trade mugs. Both symbols remain visible
+  in the test image.}
+  \label{fig:swap}
 \end{figure}
 
-\subsection{An Experimental Record}
-A reproducible record connects a question to its assumptions, implementation,
-data, and evaluation. Let $\mathcal{D}$ denote a set of evaluation cases and
-$f_\theta$ a system with parameters $\theta$. A simple aggregate objective is
+\section{Paired evaluation}\label{sec:evaluation}
+\subsection{Preparing the reference sets}
+In each version, show one labeled portrait per owner alongside a picture of
+that owner's mug. Use the same portraits, crops and names throughout.
+For the test image, place both mugs on a table without their owners.
+Run each version in a fresh session so that an earlier answer cannot
+influence the next one.
+
+\subsection{Scoring both answers}
+For pair $i$, let $a_i$ and $b_i$ equal one when the model answers the
+original and swapped questions correctly, respectively, and zero otherwise.
+For $n$ pairs, the per-question accuracy $A$ and paired accuracy $P$ are
 \begin{equation}
-  \mathcal{L}(\theta)=\frac{1}{|\mathcal{D}|}
-  \sum_{(x,y)\in\mathcal{D}}\ell\bigl(f_\theta(x),y\bigr).
-  \label{eq:objective}
+ A=\frac{1}{2n}\sum_{i=1}^{n}(a_i+b_i),
+ \qquad
+ P=\frac{1}{n}\sum_{i=1}^{n}a_i b_i .
+ \label{eq:score}
 \end{equation}
-Equation~\eqref{eq:objective} is an example of mathematical typesetting rather
-than a claim about a particular model. Report the metric definition, the data
-split, and the experimental conditions alongside any numerical result.
+A system that always chooses the star mug gets one answer right in every
+pair. Its per-question accuracy is $1/2$, but its paired accuracy is zero.
+
+\section{A worked example}\label{sec:example}
+Ask about Mira in both versions, then repeat the test for Pip.
+Table~\ref{tab:example} shows two hypothetical response patterns.
+Each gets two of the four questions right.
 
 \begin{table}[htbp]
+  \caption{Illustrative answers. Bold entries are correct.
+  The scores follow Equation~\eqref{eq:score}.}
+  \label{tab:example}
   \centering\small
-  \caption{Example structure of a research record.}
-  \label{tab:record}
-  \begin{tabular}{@{}lll@{}}\toprule
-    Component & Recorded information & Release material\\\midrule
-    Question & Task and scope & Paper and specification\\
-    Evidence & Data and evaluation & Dataset and evaluation code\\
-    Implementation & Model and procedure & Source and configuration\\
-    Provenance & Version and contributors & Release notes and citation\\\bottomrule
-  \end{tabular}
+  \renewcommand{\arraystretch}{1.19}
+  \arrayrulecolor{ArcanaViolet!62!white}
+  \newcommand{\correct}[1]{\textcolor{ArcanaViolet}{\textbf{#1}}}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccrr@{}}
+    \toprule
+    & \multicolumn{2}{c}{\textbf{Mira}} & \multicolumn{2}{c}{\textbf{Pip}}
+    & \multicolumn{2}{c}{\textbf{Accuracy}}\\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+    Response pattern & Original & Swapped & Original & Swapped & $A$ & $P$\\
+    \midrule
+    Always star & \correct{Star} & Star & Star & \correct{Star} & 50\% & 0\%\\
+    Follows Mira & \correct{Star} & \correct{Moon} & Star & Moon & 50\% & 50\%\\
+    \bottomrule
+  \end{tabular*}
+  \arrayrulecolor{black}
 \end{table}
 
-\section{Using This Template}
-The title, author list, affiliations, project links, and abstract are edited in
-\texttt{main.tex}. Each institution has an independent image slot;
-replace the supplied placeholder files with the actual university marks.
-Table~\ref{tab:record} demonstrates the table style. Captions, equations,
-references, and section numbers follow ordinary LaTeX conventions.
+\paragraph{Interpreting the difference.}
+The first pattern earns partial credit on both pairs. The second tracks
+Mira's mug through the exchange but assigns that same mug to Pip.
+Only the second pattern contains a fully correct pair.
 
-\subsection{Institutional Identities}
-University marks are displayed in their original colours and proportions.
-Use a cropped PDF for university marks.
-The collective's indigo and violet palette applies to the document's headings
-and rules, while the institutional marks retain their own identities.
+\section{Limitations and conclusion}\label{sec:conclusion}
+A correct pair can still arise by chance. With two possible answers,
+independent uniform guesses succeed on both questions one quarter of the time.
+A larger evaluation should vary the objects and owners, reverse their order
+and report the number of pairs. Reporting both scores makes it clear how
+often a model answers an individual question correctly and how often it
+follows a change in ownership across both versions.
 
-\subsection{Figures and Supplementary Material}
-The teaser environment is optional and appears in the source as a commented
-example. Standard figures float within the main text. Additional experiments,
-details, or qualitative galleries can be added after \verb|\appendix|.
-
-\section{Conclusion}\label{sec:conclusion}
-The Arcana format combines a light editorial presentation with the collective's
-tarot-inspired identity. A dedicated institutional area makes collaboration
-visible without crowding the paper title or the author list.
-
-\ArcanaBodyEnd
-{\small
-  \bibliographystyle{unsrtnat}
-  \bibliography{references}
-}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
 \end{document}

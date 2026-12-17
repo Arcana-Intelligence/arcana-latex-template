@@ -1,0 +1,143 @@
+% Each panel uses the same two portraits and mug drawings.
+% Change the final two arguments of \MagiPair to swap the assignments.
+\begingroup
+\begin{tikzpicture}[x=1mm,y=1mm,line cap=round,line join=round,
+    every node/.style={inner sep=0pt,outer sep=0pt,text=ArcanaIndigo,
+      text height=7pt,text depth=1.8pt,
+      font=\normalfont\fontsize{10}{12}\selectfont}]
+  \colorlet{hair}{ArcanaIndigo!77!ArcanaViolet}
+  \colorlet{skin}{ArcanaSilver!27!white}
+  \colorlet{fur}{ArcanaSilver!82!white}
+  \colorlet{outline}{ArcanaIndigo!80!ArcanaMuted}
+  \newcommand{\MagiSpark}[4]{%
+    \begin{scope}[shift={(#1,#2)},scale=#3]
+      \fill[#4] (0,1.24) .. controls (.14,.34) and (.23,.2) .. (1,0)
+        .. controls (.23,-.2) and (.14,-.34) .. (0,-1.24)
+        .. controls (-.14,-.34) and (-.23,-.2) .. (-1,0)
+        .. controls (-.23,.2) and (-.14,.34) .. cycle;
+    \end{scope}}
+  \newcommand{\MagiMira}{%
+    \begin{scope}[draw=outline,line width=.46pt]
+      \clip (0,0) circle (7.25);
+      \fill[ArcanaViolet!11] (0,0) circle (7.25);
+      % Hair, shoulders and collar
+      \draw[fill=hair] (-5.7,-2.8) .. controls (-4.4,-1) and (-6.5,2.2) ..
+        (-3.6,5.2) .. controls (-1.6,7.2) and (2.8,6.7) .. (4.1,4.1)
+        .. controls (5.5,1.3) and (3.5,-.6) .. (5,-3.2)
+        .. controls (2,-5.3) and (-3,-5.6) .. cycle;
+      \draw[fill=ArcanaViolet!85] (-6,-7.5) .. controls (-5.6,-4.9)
+        and (-4.2,-4.3) .. (-1.7,-3.75) -- (1.7,-3.75)
+        .. controls (4.3,-4.2) and (5.2,-5.3) .. (5.5,-7.5) -- cycle;
+      \draw[fill=skin] (-1.5,-1) -- (-1.5,-3.15) -- (-2.1,-3.78)
+        .. controls (-.9,-5.5) and (1.7,-5.5) .. (2.1,-3.86)
+        -- (1.45,-3.15) -- (1.45,-1) -- cycle;
+      \fill[ArcanaViolet!23!skin] (-1.42,-1.8) -- (1.36,-2.2)
+        -- (1.36,-3.34) .. controls (.2,-3.32) and (-1,-2.94) .. cycle;
+      \draw[white!65!ArcanaViolet,line width=.32pt] (-2.5,-3.98)
+        .. controls (-1.1,-6.15) and (2.12,-6.03) .. (2.45,-4.03);
+      % Face in three-quarter view
+      \draw[fill=skin] (-2.5,1.1) .. controls (-1.6,1.15) and (.2,2.2) ..
+        (.9,4.35) .. controls (1.53,3.26) and (2.77,2.73) .. (3.8,2.65)
+        .. controls (4.55,-.3) and (3.87,-2.42) .. (1.53,-2.82)
+        .. controls (.35,-3.04) and (-1.93,-2.14) .. (-2.53,-.79)
+        .. controls (-4.28,-.79) and (-4.15,1.55) .. cycle;
+      \draw[line width=.33pt] (-.72,1.72) to[bend left=15] (.22,1.8)
+        (2.3,1.8) to[bend left=15] (3.14,1.72);
+      \fill[ArcanaIndigo] (-.04,.75) ellipse (.265 and .445)
+         (2.91,.75) ellipse (.25 and .425);
+      \draw[ArcanaViolet,line width=.32pt] (1.7,.56) -- (1.91,.05) -- (1.6,-.08);
+      \draw[line width=.41pt] (.83,-.95) to[bend right=35] (2.02,-.86);
+      \fill[ArcanaViolet!36!skin] (-.82,-.17) ellipse (.61 and .28)
+         (3.28,-.09) ellipse (.49 and .25);
+      \draw[ArcanaViolet!70!white,line width=.48pt]
+        (-4.12,2.56) .. controls (-3.64,4.2) and (-2.28,5.33) .. (-.77,5.45)
+        (-3.7,1.94) to[bend left=10] (-2.56,3.7);
+      \fill[ArcanaSilver] (-2.88,-.96) circle (.38);
+      \MagiSpark{-2.36}{2.78}{1.02}{white}
+    \end{scope}}
+  \newcommand{\MagiPip}{%
+    \begin{scope}[draw=outline,line width=.46pt]
+      \clip (0,0) circle (7.25);
+      \fill[ArcanaSilver!17] (0,0) circle (7.25);
+      \draw[fill=fur] (-4.5,-7.5) to[bend left=10] (-2.8,-2.6)
+        -- (2.9,-2.6) to[bend left=7] (4.4,-7.5) -- cycle;
+      \fill[white] (-2,-8) to[bend left=10] (-1.2,-3.4)
+        -- (1.82,-3.4) to[bend left=14] (2.7,-8) -- cycle;
+      \draw[fill=ArcanaViolet] (-3.04,-3.22) to[bend right=18] (3.05,-3.22)
+        -- (3.44,-4.2) to[bend left=19] (-3.4,-4.2) -- cycle;
+      \draw[fill=ArcanaSilver!53!white] (.49,-5.32) circle (.72);
+      \draw[fill=fur] (-5.22,1.42) .. controls (-5.5,2.6) and (-5,5.12) ..
+        (-4.27,5.23) .. controls (-3.65,5.17) and (-2,4.46) .. (-1.59,3.78)
+        to[bend left=9] (1.78,3.78) .. controls (2.4,4.49) and (3.86,5.25) ..
+        (4.24,5.23) .. controls (4.94,5.04) and (5.29,2.22) .. (5.03,1.17)
+        .. controls (6.55,-2.8) and (3.04,-3.96) .. (.23,-3.96)
+        .. controls (-3.56,-3.96) and (-6.82,-2.28) .. cycle;
+      \fill[ArcanaViolet!57!white] (-4.66,2.2) to[bend right=8] (-4.05,4.41)
+        to[bend left=7] (-2.6,3.43) -- cycle
+        (2.82,3.32) to[bend right=7] (4.05,4.43) to[bend left=8] (4.52,2.28) -- cycle;
+      \fill[white] (-4.66,-2.23) .. controls (-1.84,-2) and (-.49,.07) ..
+        (.36,1.38) .. controls (1.4,-.5) and (3.66,-1.9) .. (4.75,-1.88)
+        .. controls (3.96,-4.25) and (-2.68,-4.59) .. cycle;
+      \fill[ArcanaViolet!82!fur] (-.15,3.82) to[bend right=12] (.24,2.11)
+        to[bend right=12] (.7,3.8) -- cycle
+        (-1.69,3.65) to[bend right=13] (-1.06,2.42) to[bend right=9] (-.94,3.74) -- cycle
+        (1.36,3.73) to[bend right=12] (1.5,2.48) to[bend right=10] (2.03,3.73) -- cycle;
+      \fill[ArcanaIndigo] (-1.94,.46) ellipse (.36 and .53)
+        (2.61,.46) ellipse (.36 and .53)
+        (.36,-.88) .. controls (-.49,-.26) and (-.33,-.16) .. (.36,-.16)
+        .. controls (1.05,-.16) and (1.21,-.26) .. cycle;
+      \draw[line width=.37pt] (-.71,-1.16) to[bend right=55] (.36,-.87)
+        to[bend right=55] (1.43,-1.16);
+      \draw[line width=.31pt] (-2.9,-.61) -- (-6.21,-.31)
+        (-2.82,-1.12) -- (-6.16,-1.52) (3.02,-.56) -- (6.19,-.18)
+        (3.12,-1.1) -- (6.14,-1.41);
+    \end{scope}}
+  \newcommand{\MagiMug}[2]{%
+    \begin{scope}[draw=outline,line width=.46pt]
+      \fill[ArcanaViolet!12] (.63,-4.8) ellipse (5.8 and .65);
+      \draw[fill=#1] (3.4,2.4) .. controls (8.88,4.48) and (8,-2.93) ..
+        (3.44,-3.23) -- (3.58,-2.08)
+        .. controls (6.43,-1.83) and (6.61,2.12) .. (3.7,1.28) -- cycle;
+      \draw[fill=#1] (-4.72,3.51) -- (-4.14,-2.62)
+        .. controls (-3.8,-5.56) and (3.8,-5.56) .. (4.14,-2.62)
+        -- (4.72,3.51) -- cycle;
+      \draw[white!60!#1,line width=.44pt] (-3.78,1.47) -- (-3.45,-1.96);
+      \draw[fill=white] (0,3.51) ellipse (4.72 and 1.04);
+      \fill[#1!32] (0,3.35) ellipse (3.98 and .64);
+      #2
+    \end{scope}}
+  \newcommand{\MagiStar}{\MagiMug{ArcanaIndigo!88!ArcanaViolet}{%
+    \MagiSpark{0}{-.88}{2.05}{white}
+    \MagiSpark{2.18}{.79}{.51}{white}
+    \fill[white] (-2.17,-2.34) circle (.22);}}
+  \newcommand{\MagiMoon}{\MagiMug{ArcanaViolet}{%
+    \fill[white] (.56,1.25) .. controls (-2.91,.92) and (-.9,-2.78) ..
+      (2.19,-1.18) .. controls (1.51,-4.2) and (-2.83,-3.24) ..
+      (-2.13,-.45) .. controls (-1.81,.9) and (-.45,1.58) .. cycle;
+    \fill[white] (1.23,.35) circle (.24);}}
+  \newcommand{\MagiPair}[4]{%
+    \draw[ArcanaRule,line width=.44pt] (0,37) -- (23.5,37)
+       (52.5,37) -- (76,37);
+    \node at (38,37) {\textcolor{ArcanaViolet}{(#1)}\enspace\textbf{#2}};
+    \begin{scope}[shift={(7.5,25)}]\MagiMira\end{scope}
+    \begin{scope}[shift={(7.5,8)}]\MagiPip\end{scope}
+    \node[anchor=west] at (17.4,25) {\textbf{Mira}};
+    \node[anchor=west] at (17.4,8) {\textbf{Pip}};
+    \foreach \y in {25,8}{
+      \begin{scope}[shift={(34.8,\y)}]
+        \node[text=ArcanaMuted] at (0,1.7) {\itshape\fontsize{9}{10}\selectfont owns};
+        \draw[ArcanaViolet,line width=.55pt] (-6,-1.25) -- (5.87,-1.25);
+        \fill[ArcanaViolet] (6.36,-1.25) -- (4.54,-.49) -- (4.86,-1.25) -- (4.54,-2.01) -- cycle;
+      \end{scope}
+    }
+    \begin{scope}[shift={(48.1,25)}]\csname Magi#3\endcsname\end{scope}
+    \begin{scope}[shift={(48.1,8)}]\csname Magi#4\endcsname\end{scope}
+    \node[anchor=west] at (57.6,25) {#3 mug};
+    \node[anchor=west] at (57.6,8) {#4 mug};}
+  \path[use as bounding box] (0,0) rectangle (163.8,40);
+  \MagiPair{a}{Original}{Star}{Moon}
+  \begin{scope}[shift={(87.8,0)}]
+    \MagiPair{b}{Swapped}{Moon}{Star}
+  \end{scope}
+\end{tikzpicture}%
+\endgroup
