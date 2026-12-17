@@ -27,7 +27,7 @@ pdflatex main.tex
 
 1. 替换标题、页眉短标题、论文状态和日期。删除 `\paperstatus` 一行即可去掉 Sample manuscript。标题中的 `\papername` 用于突出项目简称，双反斜杠指定换行，也可以让标题自动换行。
 2. 填写作者、所属机构、角色和通讯邮箱。同步更新 `\hypersetup` 中的 PDF 标题、主题与作者。
-3. 替换摘要、核心结论、关键词和资源链接。将 example.org 换成真实地址，或删除整组 `\projectlinks`。`Project`、`GitHub`、`Hugging Face` 各自对应一个图标按钮。请保留名称的大小写和空格。也可以沿用 `Code` 和 `Data` 的通用图标。
+3. 替换摘要、核心结论、关键词和资源链接。将 example.org 换成真实地址，或删除整组 `\projectlinks`。`Project`、`GitHub`、`Hugging Face` 会显示为带图标的文字链接。请保留名称的大小写和空格。也可以沿用 `Code` 和 `Data` 的通用图标。
 4. 在 `\maketitle` 之后写正文。把文献加入 [references.bib](references.bib)，用 `\cite{文献键}` 引用。
 5. 替换示例图表及其文字。示例中的人物、猫和杯子都是 [TikZ 源码](figures/binding-example.tex)，也可直接换成 `\includegraphics` 命令引入自己的图片。
 
@@ -109,13 +109,13 @@ pdflatex main.tex
 | 标题 | 23.5 / 26.5 pt | `\arcanatitlesize{23.5}{26.5}` |
 | 作者 | 11 / 15.7 pt | `\arcanaauthorsize{11}{15.7}` |
 | 机构 | 9.8 / 13.5 pt | `\arcanaaffiliationsize{9.8}{13.5}` |
-| 关键词和按钮 | 8.6 / 12 pt | `\arcanalinksize{8.6}{12}` |
+| 关键词字号及行距 | 8.6 / 12 pt | `\arcanalinksize{8.6}{12}` |
 | 普通名单姓名间距 | 6 mm | `\setlength{\ArcanaAuthorGap}{6mm}` |
 | 论文牌高度 | 13 mm | `\setlength{\ArcanaPaperCardHeight}{13mm}` |
 | 徽标高度 | 10 mm | `\setlength{\ArcanaBrandLogoHeight}{10mm}` |
 | 墨色、深紫、银灰 | 三色 | `\arcanacolors{21162C}{5E0E8F}{AC9EBC}` |
 
-Project 按钮跟随标题的紫色。GitHub 使用近黑底 `#0D1117` 和白色标志，Hugging Face 使用黄底 `#FFD21E` 和全彩标志。灰阶模式会自动切换为单色标志。编译时请保留 `logos/` 下的标志文件。
+[资源链接预览](preview/resource-buttons.png) 中，图标和加粗的深紫色文字共用一个点击区域，无底色或边框。链接字号比关键词大 8%，间距由 `\ArcanaLinkGap` 控制。Project 使用实心地球，GitHub 使用黑色标志，Hugging Face 保留彩色笑脸。灰阶模式自动使用单色标志。请保留 `logos/` 下的标志文件。
 
 长名单的作者字号及行距为 9.3 / 13.4 pt，机构为 9 / 12.6 pt。显式设置的字号优先于自动调整。
 

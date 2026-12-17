@@ -8,7 +8,7 @@ LaTeX packages and TeX fonts retain their respective licenses. This source packa
 
 ## Project links
 
-The white GitHub Invertocat in `logos/github-white.pdf` comes from the [GitHub Brand Toolkit](https://brand.github.com/foundations/logo) and its [logo archive](https://brand.github.com/GitHub_Logos.zip). The button background uses [GitHub Primer’s dark neutral 1](https://github.com/primer/primitives/blob/main/src/tokens/base/color/dark/dark.json5).
+The black GitHub Invertocat in `logos/github-black.pdf` and the white variant in `logos/github-white.pdf` come from the [GitHub Brand Toolkit](https://brand.github.com/foundations/logo) and its [logo archive](https://brand.github.com/GitHub_Logos.zip). The inline GitHub link uses the black variant.
 
 The [Hugging Face brand kit](https://huggingface.co/brand) provides the yellow and the [full-color](https://huggingface.co/datasets/huggingface/brand-assets/resolve/main/hf-logo.svg) and [monochrome](https://huggingface.co/datasets/huggingface/brand-assets/resolve/main/hf-logo-monochrome.svg) marks. The SVGs were converted to vector PDFs for pdfLaTeX. The marks belong to their respective owners and identify the intended link destinations. The sample URLs are placeholders.
 

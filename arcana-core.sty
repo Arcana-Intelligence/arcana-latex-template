@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{arcana-core}[2026/12/17 Arcana Intelligence research paper v3.1]
+\ProvidesPackage{arcana-core}[2026/12/17 Arcana Intelligence research paper v3.2]
 \newif\ifArcanaLavender
 \DeclareOption{lavender}{\ArcanaLavendertrue}
 \newif\ifArcanaAnonymous
@@ -31,25 +31,13 @@
 \definecolor{ArcanaSilver}{HTML}{AC9EBC}
 \definecolor{ArcanaInk}{HTML}{18141D}
 \definecolor{ArcanaMuted}{HTML}{534B60}
-% Resource links. Code and Data remain available as generic labels.
-\definecolor{ArcanaGitHubColor}{HTML}{0D1117}
-\definecolor{ArcanaHuggingFaceColor}{HTML}{FFD21E}
-\colorlet{ArcanaHuggingFaceText}{ArcanaGitHubColor}
 \newcommand{\arcana@hfmark}{\ifArcanaMonochrome hf-logo-monochrome\else hf-logo\fi}
-\definecolor{ArcanaCodeColor}{HTML}{1657E9}
-\definecolor{ArcanaDataColor}{HTML}{007D6A}
 \newcommand{\ArcanaUpdateColors}{%
   \ifArcanaMonochrome
     \colorlet{ArcanaInk}{black}\colorlet{ArcanaIndigo}{black}%
     \colorlet{ArcanaViolet}{black}\colorlet{ArcanaMuted}{black!72}%
     \colorlet{ArcanaSilver}{black!44}%
-    \colorlet{ArcanaGitHubColor}{black}%
-    \colorlet{ArcanaHuggingFaceColor}{black!14}%
-    \colorlet{ArcanaHuggingFaceText}{black}%
-    \colorlet{ArcanaCodeColor}{black!86}%
-    \colorlet{ArcanaDataColor}{black!86}%
   \fi
-  \colorlet{ArcanaProjectColor}{ArcanaViolet}%
   \colorlet{ArcanaName}{ArcanaViolet}%
   \colorlet{ArcanaRule}{ArcanaSilver!60!white}%
   \ifArcanaLavender
@@ -170,7 +158,7 @@
 \newcommand{\arcanataglinesize}[2]{\renewcommand{\ArcanaTaglineFont}{\fontsize{#1}{#2}\selectfont}}
 \newcommand{\ArcanaLinkFont}{\fontsize{8.6}{12}\selectfont}
 \newcommand{\arcanalinksize}[2]{\renewcommand{\ArcanaLinkFont}{\fontsize{#1}{#2}\selectfont}}
-\newlength{\ArcanaLinkGap}\setlength{\ArcanaLinkGap}{1.5mm}
+\newlength{\ArcanaLinkGap}\setlength{\ArcanaLinkGap}{3.35mm}
 \newlength{\ArcanaBrandLogoHeight}\setlength{\ArcanaBrandLogoHeight}{10mm}
 \newlength{\ArcanaFrameRadius}\setlength{\ArcanaFrameRadius}{3.2mm}
 \newlength{\ArcanaFrameSepX}\setlength{\ArcanaFrameSepX}{7mm}
@@ -445,43 +433,42 @@
     }
   \fi}
 
-% Vector icons share a one-em coordinate system centered on the icon.
+% Inline resource marks. Keep each icon and label in one PDF link.
 \newcommand{\arcana@globe}{%
-  \draw (0,0) circle (.49);
-  \draw (0,0) ellipse (.211 and .49);
-  \draw (-.49,0) -- (.49,0);}
+  \tikz[baseline=-.32em,x=1em,y=1em]{%
+    \fill (0,0) circle (.57);
+    \clip (0,0) circle (.57);
+    \draw[ArcanaPanel,line width=.056em] (0,0) ellipse (.247 and .594)
+      (-.6,.172) -- (.6,.172) (-.6,-.172) -- (.6,-.172);}}
 \newcommand{\arcana@code}{%
-  \draw (-.29,.29) -- (-.57,0) -- (-.29,-.29)
-        (.29,.29) -- (.57,0) -- (.29,-.29)
-        (.12,.43) -- (-.12,-.43);}
+  \tikz[baseline=-.32em,x=1em,y=1em,line cap=round,line join=round,line width=.088em]{%
+    \draw (-.29,.29) -- (-.57,0) -- (-.29,-.29)
+          (.29,.29) -- (.57,0) -- (.29,-.29)
+          (.12,.43) -- (-.12,-.43);}}
 \newcommand{\arcana@data}{%
-  \draw (0,.28) ellipse (.4 and .164);
-  \draw (-.4,.28) -- (-.4,-.28) arc (180:360:.4 and .164) -- (.4,.28);
-  \draw (-.4,0) arc (180:360:.4 and .164);}
-\newcommand{\arcana@github}{%
-  \node[inner sep=0pt] at (0,0) {\includegraphics[width=1.20em]{logos/github-white.pdf}};}
-\newcommand{\arcana@huggingface}{%
-  \node[inner sep=0pt] at (0,0) {\includegraphics[width=1.76em]{logos/\arcana@hfmark.pdf}};}
-\newcommand{\arcana@button}[4]{%
-  \tikz[baseline=(label.base)]{%
-    \node[fill=#1,text=#2,inner xsep=.56em,inner ysep=.43em,
-          text height=.78em,text depth=.16em,outer sep=0pt,rounded corners=.24em]
-          (label) {\hspace{1.52em}#4};
-    \begin{scope}[shift={(label.west)},xshift=1.14em,x=1em,y=1em,draw=#2,
-                  line cap=round,line join=round,line width=.088em]
-      #3
-    \end{scope}}}
-% Match the label, so removing or reordering links retains the right icon.
+  \tikz[baseline=-.32em,x=1em,y=1em,line join=round,line width=.088em]{%
+    \draw (0,.28) ellipse (.4 and .164);
+    \draw (-.4,.28) -- (-.4,-.28) arc (180:360:.4 and .164) -- (.4,.28);
+    \draw (-.4,0) arc (180:360:.4 and .164);}}
+% Ignore the clear margin in the HF vector when setting line height.
+\newcommand{\arcana@markfile}[2]{%
+  \raisebox{\dimexpr.32em-.5\height\relax}[1.08em][.44em]{%
+    \includegraphics[width=#1]{logos/#2}}}
+\newcommand{\arcana@github}{\arcana@markfile{1.21em}{github-black.pdf}}
+\newcommand{\arcana@huggingface}{\arcana@markfile{1.96em}{\arcana@hfmark.pdf}\kern-.16em}
+\newcommand{\arcana@iconlink}[2]{%
+  \textcolor{ArcanaViolet}{%
+    \bfseries\fontsize{1.08em}{1.35em}\selectfont\strut#1\kern.36em#2}}
 \ExplSyntaxOn
 \cs_new_protected:Npn \arcana@linklabel #1
   {
     \str_case:nnF {#1}
       {
-        {Project}      {\arcana@button{ArcanaProjectColor}{white}{\arcana@globe}{#1}}
-        {GitHub}       {\arcana@button{ArcanaGitHubColor}{white}{\arcana@github}{#1}}
-        {Hugging~Face} {\arcana@button{ArcanaHuggingFaceColor}{ArcanaHuggingFaceText}{\arcana@huggingface}{#1}}
-        {Code}         {\arcana@button{ArcanaCodeColor}{white}{\arcana@code}{#1}}
-        {Data}         {\arcana@button{ArcanaDataColor}{white}{\arcana@data}{#1}}
+        {Project}      {\arcana@iconlink{\arcana@globe}{#1}}
+        {GitHub}       {\arcana@iconlink{\arcana@github}{#1}}
+        {Hugging~Face} {\arcana@iconlink{\arcana@huggingface}{#1}}
+        {Code}         {\arcana@iconlink{\arcana@code}{#1}}
+        {Data}         {\arcana@iconlink{\arcana@data}{#1}}
       }
       {#1\hspace{.18em}\raisebox{.13ex}{\scriptsize$\nearrow$}}
   }
@@ -506,11 +493,12 @@
   {\normalfont\fontsize{10.3}{\dimexpr 12pt+\ArcanaAbstractLeadingExtra\relax}\selectfont
     \color{ArcanaInk}\setlength{\parskip}{2pt}\ArcanaAbstract\par}%
   \arcana@insights
-  % The buttons supply their own top padding.
   \par\nobreak\ifArcanaAnonymous\vspace{6pt}\else
-    \ifdefempty{\ArcanaLinks}{\vspace{6pt}}{\vspace{3pt}}%
+    \ifdefempty{\ArcanaLinks}{\vspace{6pt}}{\vspace{2.5pt}}%
   \fi
-  {\normalfont\ArcanaLinkFont\color{ArcanaMuted}\raggedright\noindent
+  {\normalfont\ArcanaLinkFont\color{ArcanaMuted}\raggedright
+    % Keep the link hit area clear of descenders when keywords wrap.
+    \lineskiplimit=2.5pt\lineskip=2.5pt\noindent
     \ifdefempty{\ArcanaKeywords}{}{%
       \textcolor{ArcanaIndigo}{\textbf{Keywords}}\enspace
       {\itshape\ArcanaKeywords}}%
